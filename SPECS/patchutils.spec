@@ -1,12 +1,13 @@
 Summary: A collection of programs for manipulating patch files
 Name: patchutils
 Version: 0.3.3
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: http://cyberelk.net/tim/patchutils/
 Source0: http://cyberelk.net/tim/data/patchutils/stable/%{name}-%{version}.tar.xz
 Patch1: patchutils-args.patch
+Patch2: patchutils-handle_git_extended_headers.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Obsoletes: interdiff <= 0.0.10
 Provides: interdiff = 0.0.10
@@ -26,6 +27,7 @@ patches, and simply listing the files modified by a patch.
 
 # Fixed help output (bug #948973).
 %patch1 -p1 -b .args
+%patch2 -p1 -b .handle_git_extended_headers
 
 %build
 touch doc/patchutils.xml
@@ -49,6 +51,9 @@ rm -rf %{buildroot}
 %{_mandir}/*/*
 
 %changelog
+* Wed Dec 16 2020 Than Ngo <than@redhat.com> - 0.3.3-5
+- Resolves: #1905282, filterdiff not removing the header from excluded files in a git patch
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.3.3-4
 - Mass rebuild 2014-01-24
 
